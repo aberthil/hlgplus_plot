@@ -9,7 +9,7 @@ Does not modify Hugoved hlgplus_tool; Plotter / apps should call this for overla
 """
 from __future__ import annotations
 
-TOOL_VERSION = "0.1.0"
+TOOL_VERSION = "0.1.1"
 
 import argparse
 import json
@@ -208,6 +208,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="hlgplus_plot",
         description="Plot HLG+ / ST 2094 App 4 JSON to a PNG (hdr10plus_tool look & feel).",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"hlgplus_plot {TOOL_VERSION}",
     )
     parser.add_argument("-i", "--input", required=True, help="HLG+ metadata JSON (from hlgplus_tool extract)")
     parser.add_argument("-o", "--output", required=True, help="Output PNG path")
